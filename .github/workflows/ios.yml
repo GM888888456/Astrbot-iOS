@@ -1,0 +1,34 @@
+name: ios-ipa
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate project
+        run: brew install xcodegen && xcodegen generate
+      - name: Build archive (unsigned)
+        run: |
+          xcodebuild -project AstrBotConsole.xcodeproj -scheme AstrBotConsole \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -archivePath build/Archive CODE_SIGNING_ALLOWED=NO archive
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p build/Payload
+          cp -R build/Archive.xcarchive/Products/Applications/*.app build/Payload/
+          cd build && zip -qry AstrBotConsole-unsigned.ipa Payload
+      - name: Upload release asset (public direct link)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="ipa-$(date +%Y%m%d-%H%M)"
+          gh release create "$TAG" build/AstrBotConsole-unsigned.ipa \
+            --title "AstrBot Console $TAG" \
+            --notes "未签名 IPA：AltStore / Sideloadly / ESign / SideStore 均可安装；上架走 Xcode Archive 签名导出。"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AstrBotConsole-unsigned-ipa
+          path: build/AstrBotConsole-unsigned.ipa
