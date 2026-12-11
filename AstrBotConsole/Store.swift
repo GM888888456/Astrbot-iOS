@@ -43,8 +43,8 @@ final class ConnectionStore: ObservableObject {
     private let defaults = UserDefaults.standard
 
     init() {
-        _active = State(initialValue: Connection(name: "本机服务器", note: "默认",
-                                                 url: "http://103.149.93.127:6185/m/"))
+        active = Connection(name: "本机服务器", note: "默认",
+                            url: "http://103.149.93.127:6185/m/")
     }
 
     func load() {
@@ -95,7 +95,7 @@ final class ConnectionStore: ObservableObject {
                     ?? NWEndpoint.Port(integerLiteral: 443)
                 let s = NWConnection(host: hostEp, port: portEp, using: .tcp)
                 s.stateUpdateHandler = { st in
-                    if st == .ready { reached = true; s.cancel() }
+                    if st == NWConnection.State.ready { reached = true; s.cancel() }
                     if st == .failed { s.cancel() }
                 }
                 s.start(queue: .global())
