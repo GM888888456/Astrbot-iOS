@@ -3,6 +3,9 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+concurrency:
+  group: ios-build
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: macos-latest
