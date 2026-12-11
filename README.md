@@ -30,6 +30,6 @@ brew install xcodegen && ./build.sh
 
 ## 连接指南（App 内文案源）
 1. 电脑端确认 AstrBot 在跑：`docker ps | grep DeepSeek-Amo`
-2. 同一 Wi-Fi：地址 `http://<服务器IP>:6185/m/`；Tailscale：用其分配地址
-3. 粘贴带令牌链接免登录：`http://<host>:6185/m/?token=<dashboard token>`
+2. 同一 Wi-Fi：完整控制面板 `http://<服务器IP>:6185/`（默认连接）；快速控制台 `/m/`；Tailscale 用其分配地址
+3. 粘贴带令牌链接免登录：`http://<host>:6185/?token=<dashboard token>`（仪表盘壳支持 ?token= 直存）
    （token 在仪表盘 localStorage 或 cmd_config dashboard 配置里）

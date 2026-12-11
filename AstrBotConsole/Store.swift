@@ -43,8 +43,14 @@ final class ConnectionStore: ObservableObject {
     private let defaults = UserDefaults.standard
 
     init() {
-        active = Connection(name: "本机服务器", note: "默认",
-                            url: "http://103.149.93.127:6185/m/")
+        // 对标 DeepHarness：App 直接全屏承载完整网页工作区（直控），
+        // 另预置一个快速控制台连接可选切换。
+        let full = Connection(name: "完整控制面板", note: "全屏直控（默认）",
+                              url: "http://103.149.93.127:6185/")
+        let quick = Connection(name: "快速控制台", note: "聊天/会话/服务器",
+                               url: "http://103.149.93.127:6185/m/")
+        connections = [full, quick]
+        active = full
     }
 
     func load() {
