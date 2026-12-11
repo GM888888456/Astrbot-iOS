@@ -102,7 +102,7 @@ final class ConnectionStore: ObservableObject {
                 let s = NWConnection(host: hostEp, port: portEp, using: .tcp)
                 s.stateUpdateHandler = { st in
                     if st == NWConnection.State.ready { reached = true; s.cancel() }
-                    if st == .failed { s.cancel() }
+                    if st == NWConnection.State.failed { s.cancel() }
                 }
                 s.start(queue: .global())
                 DispatchQueue.global().asyncAfter(deadline: .now() + 3) {
