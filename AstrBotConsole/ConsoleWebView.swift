@@ -12,7 +12,7 @@ struct ConsoleWebView: UIViewRepresentable {
         let config = WKWebViewConfiguration()
         // 每连接独立网站数据：令牌/主题/缓存互不串味
         config.websiteDataStore = WKWebsiteDataStore(
-            forIdentifier: "com.shaobo.astrbot-console.\(connection.id.uuidString)",
+            forIdentifier: UUID(uuidString: connection.id.uuidString) ?? UUID(),
             accessGroup: nil
         )
         config.defaultWebpagePreferences.allowsContentJavaScript = true

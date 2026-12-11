@@ -3,6 +3,7 @@
 import Foundation
 import Security
 import Combine
+import SwiftUI
 
 struct Connection: Identifiable, Codable, Equatable {
     var id = UUID()
@@ -42,12 +43,8 @@ final class ConnectionStore: ObservableObject {
     private let defaults = UserDefaults.standard
 
     init() {
-        if let first = Connection(name: "本机服务器", note: "默认",
-                                  url: "http://103.149.93.127:6185/m/") {
-            _active = State(initialValue: first)
-        } else {
-            _active = State(initialValue: Connection(name: "示例", url: "http://localhost:6185/m/"))
-        }
+        _active = State(initialValue: Connection(name: "本机服务器", note: "默认",
+                                                 url: "http://103.149.93.127:6185/m/"))
     }
 
     func load() {
@@ -93,7 +90,10 @@ final class ConnectionStore: ObservableObject {
         if let u = conn.urlWithToken, let host = u.host, let portNum = u.port {
             port = await withCheckedContinuation { cont in
                 var reached = false
-                let s = NWConnection(host: host, port: NWEndpoint.Port(integerLiteral: portNum), using: .tcp)
+                let hostEp = NWEndpoint.Host(host)
+                let portEp = NWEndpoint.Port(rawValue: UInt16(portNum) ?? 443)
+                    ?? NWEndpoint.Port(integerLiteral: 443)
+                let s = NWConnection(host: hostEp, port: portEp, using: .tcp)
                 s.stateUpdateHandler = { st in
                     if st == .ready { reached = true; s.cancel() }
                     if st == .failed { s.cancel() }
