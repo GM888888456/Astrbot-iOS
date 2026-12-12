@@ -20,12 +20,7 @@ struct ConnectionListView: View {
                             store.showConnections = false
                         } label: {
                             VStack(alignment: .leading, spacing: 2) {
-                                HStack {
-                                    Text(conn.name).font(.headline)
-                                    if store.active.id == conn.id {
-                                        Image(systemName: "checkmark.circle.fill").foregroundStyle(.tint)
-                                    }
-                                }
+                                Text(conn.name).font(.headline)
                                 Text(conn.url).font(.caption).foregroundStyle(.secondary)
                                 if !conn.note.isEmpty {
                                     Text(conn.note).font(.caption2).foregroundStyle(.tertiary)

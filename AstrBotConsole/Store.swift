@@ -52,10 +52,14 @@ final class ConnectionStore: ObservableObject {
         if let data = KeychainStore.read(service: keychainService, account: "connections"),
            let list = try? JSONDecoder().decode([Connection].self, from: data),
            !list.isEmpty {
-            connections = list
-            if let idx = defaults.object(forKey: "activeIndex") as? Int, idx < list.count {
-                active = list[idx]
-            } else { active = list[0] }
+            // 清理旧版本预置的连接（完整控制面板 / 快速控制台）
+            let cleaned = list.filter { !["完整控制面板", "快速控制台"].contains($0.name) }
+            connections = cleaned
+            if let idx = defaults.object(forKey: "activeIndex") as? Int, idx < cleaned.count {
+                active = cleaned[idx]
+            } else if let first = cleaned.first {
+                active = first
+            }
         }
         appearance = Appearance(rawValue: defaults.string(forKey: "appearance") ?? "auto") ?? .auto
     }
