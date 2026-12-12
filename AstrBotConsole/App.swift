@@ -45,26 +45,7 @@ struct RootView: View {
                                     }
                             )
                     }
-                    .toolbar {
-                        ToolbarItem(placement: .topBarTrailing) {
-                            Menu {
-                                ForEach(store.connections) { conn in
-                                    Button {
-                                        store.active = conn
-                                    } label: {
-                                        Label(conn.name, systemImage:
-                                            store.active.id == conn.id ? "checkmark" : "circle")
-                                    }
-                                }
-                                Divider()
-                                Button("连接管理…", systemImage: "gearshape") {
-                                    store.showConnections = true
-                                }
-                            } label: {
-                                Image(systemName: "ellipsis.circle")
-                            }
-                        }
-                    }
+                    .toolbar(.hidden, for: .navigationBar)
                     .sheet(isPresented: $store.showConnections) {
                         ConnectionListView()
                     }

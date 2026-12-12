@@ -24,7 +24,12 @@ struct ConsoleWebView: UIViewRepresentable {
           window.dispatchEvent(new CustomEvent('amo-native-theme', { detail: mode }));
         };
         """
-        let userScript = WKUserScript(source: themeScript,
+        // Uninstall leftover Service Worker / clear caches: stale cache slows loads
+        let swScript = """
+try { if (navigator.serviceWorker) { navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }); } } catch (e) {}
+try { if (window.caches) { caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); }); } } catch (e) {}
+"""
+        let userScript = WKUserScript(source: themeScript + swScript,
                                       injectionTime: .atDocumentEnd,
                                       forMainFrameOnly: true)
         config.userContentController.addUserScript(userScript)
