@@ -32,7 +32,7 @@ jobs:
         run: |
           TAG="ipa-$(date +%Y%m%d-%H%M)"
           gh release create "$TAG" build/AstrBotConsole-unsigned.ipa \
-            --title "AstrBot Console $TAG" \
+            --title "Astrbot iOS $TAG" \
             --notes "未签名 IPA：AltStore / Sideloadly / ESign / SideStore 均可安装；上架走 Xcode Archive 签名导出。"
       - uses: actions/upload-artifact@v4
         with:
