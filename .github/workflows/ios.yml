@@ -25,16 +25,16 @@ jobs:
         run: |
           mkdir -p build/Payload
           cp -R build/Archive.xcarchive/Products/Applications/*.app build/Payload/
-          cd build && zip -qry AstrBotConsole-unsigned.ipa Payload
+          cd build && zip -qry Astrbot-iOS.ipa Payload
       - name: Upload release asset (public direct link)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="ipa-$(date +%Y%m%d-%H%M)"
-          gh release create "$TAG" build/AstrBotConsole-unsigned.ipa \
+          gh release create "$TAG" build/Astrbot-iOS.ipa \
             --title "Astrbot iOS $TAG" \
             --notes "未签名 IPA：AltStore / Sideloadly / ESign / SideStore 均可安装；上架走 Xcode Archive 签名导出。"
       - uses: actions/upload-artifact@v4
         with:
-          name: AstrBotConsole-unsigned-ipa
-          path: build/AstrBotConsole-unsigned.ipa
+          name: Astrbot-iOS-ipa
+          path: build/Astrbot-iOS.ipa

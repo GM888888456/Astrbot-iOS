@@ -43,15 +43,6 @@ struct ConnectionListView: View {
                         .textInputAutocapitalization(.never).keyboardType(.URL)
                     Button("导入") { importLink() }.disabled(pasteText.isEmpty)
                 }
-                Section("外观") {
-                    Picker("主题", selection: $store.appearance) {
-                        ForEach(Appearance.allCases, id: \.self) { a in
-                            Text(a == .auto ? "跟随系统" : a == .light ? "浅色" : "深色").tag(a)
-                        }
-                    }
-                    .pickerStyle(.segmented)
-                    .onChange(of: store.appearance) { _, v in store.save() }
-                }
             }
             .navigationTitle("连接管理")
             .toolbar {
