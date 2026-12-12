@@ -20,7 +20,7 @@ targets:
     info:
       path: AstrBotConsole/Info.plist
       properties:
-        CFBundleDisplayName: Amo 控制台
+        CFBundleDisplayName: astrbot iOS
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}
