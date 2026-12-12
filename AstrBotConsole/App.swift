@@ -26,8 +26,25 @@ struct RootView: View {
             if store.connections.isEmpty {
                 ConnectionListView()
             } else {
+                NavigationStack {
                 ConsoleWebView(connection: store.active)
                     .ignoresSafeArea(.container, edges: .bottom)
+                    .overlay(alignment: .leading) {
+                        // Invisible edge strip: swipe right from the left edge
+                        // to open the connection manager (no visible chrome).
+                        Color.clear
+                            .frame(width: 24)
+                            .contentShape(Rectangle())
+                            .gesture(
+                                DragGesture(minimumDistance: 12)
+                                    .onEnded { value in
+                                        if value.translation.width > 60,
+                                           abs(value.translation.height) < 90 {
+                                            store.showConnections = true
+                                        }
+                                    }
+                            )
+                    }
                     .toolbar {
                         ToolbarItem(placement: .topBarTrailing) {
                             Menu {
@@ -51,6 +68,7 @@ struct RootView: View {
                     .sheet(isPresented: $store.showConnections) {
                         ConnectionListView()
                     }
+                }
             }
         }
         .task { store.load() }
