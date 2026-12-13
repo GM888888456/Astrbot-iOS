@@ -48,7 +48,9 @@ try { if (window.caches) { caches.keys().then(function (ks) { ks.forEach(functio
         guard let url = connection.urlWithToken else { return }
         if context.coordinator.loadedURL != url {
             context.coordinator.loadedURL = url
-            webView.load(URLRequest(url: url))
+            var req = URLRequest(url: url)
+            req.cachePolicy = .reloadIgnoringLocalCacheData   // 永远绕开本地缓存，改完即见
+            webView.load(req)
         }
         context.coordinator.applyTheme(to: webView)
     }
